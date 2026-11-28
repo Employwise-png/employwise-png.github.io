@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta name="p:domain_verify" content="f2f282c9688c7947f4878e6c9c4104cf"/>
+<link rel="canonical" href="https://employwise-png.github.io/tools/btw-calculator.html">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTW-calculator en urencriterium-check voor zzp'ers – gratis</title>
+<meta name="description" content="Gratis btw berekenen: van excl. naar incl. btw en terug, met 21%, 9% of 0%. Plus een snelle check van het urencriterium voor zzp'ers.">
+<style>
+  :root { --blue:#1F5F8B; --light:#E6EEF5; --ink:#1E2A33; --grey:#5d6b75; --green:#2E7D5B; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#f6f8fa; color:var(--ink); }
+  header { background:var(--blue); color:#fff; padding:26px 20px; }
+  header h1 { margin:0 auto; max-width:760px; font-size:clamp(24px,4.5vw,36px); }
+  header p { margin:8px auto 0; max-width:760px; opacity:.9; }
+  main { max-width:760px; margin:0 auto; padding:22px 20px 60px; }
+  .card { background:#fff; border:1px solid #dde5ec; border-radius:14px; padding:20px 22px; margin-bottom:20px; }
+  .card h2 { margin:0 0 14px; font-size:21px; color:var(--blue); }
+  label { display:block; font-weight:600; margin:12px 0 6px; }
+  input[type=number] { width:100%; font:inherit; font-size:20px; padding:10px 12px; border:2px solid #c9d6e2; border-radius:10px; }
+  input:focus { outline:3px solid #b9d3ea; border-color:var(--blue); }
+  .seg { display:flex; flex-wrap:wrap; gap:8px; }
+  .seg label { margin:0; font-weight:500; display:flex; align-items:center; gap:6px; background:var(--light); padding:8px 12px; border-radius:20px; cursor:pointer; }
+  table { width:100%; border-collapse:collapse; margin-top:16px; font-size:18px; }
+  td { padding:9px 4px; border-bottom:1px solid #eef2f5; }
+  td.v { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+  tr.total td { font-size:21px; color:var(--blue); border-bottom:0; }
+  .msg { margin-top:14px; padding:12px 14px; border-radius:10px; background:var(--light); }
+  .ok { background:#e3f3ea; color:var(--green); font-weight:600; }
+  .warn { background:#fdecea; color:#a93226; font-weight:600; }
+  .note { color:var(--grey); font-size:14px; }
+  .cta { background:var(--ink); color:#fff; border-radius:14px; padding:22px; }
+  .cta h2 { margin:0 0 6px; color:#bfe0ff; }
+  .cta a { display:inline-block; margin-top:10px; background:#ffd166; color:var(--ink); padding:12px 18px; border-radius:10px; text-decoration:none; font-weight:700; }
+  footer { text-align:center; color:var(--grey); font-size:13px; padding:20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BTW-calculator voor zzp'ers</h1>
+  <p>Reken in een paar seconden van excl. naar incl. btw (en terug), en check of je op koers ligt voor het urencriterium.</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Btw berekenen</h2>
+    <label for="bedrag">Bedrag (€)</label>
+    <input id="bedrag" type="number" step="0.01" min="0" value="100" inputmode="decimal">
+    <label>Dit bedrag is</label>
+    <div class="seg">
+      <label><input type="radio" name="soort" value="excl" checked> exclusief btw</label>
+      <label><input type="radio" name="soort" value="incl"> inclusief btw</label>
+    </div>
+    <label>Btw-tarief</label>
+    <div class="seg">
+      <label><input type="radio" name="tarief" value="0.21" checked> 21% (algemeen)</label>
+      <label><input type="radio" name="tarief" value="0.09"> 9% (verlaagd)</label>
+      <label><input type="radio" name="tarief" value="0"> 0% / verlegd</label>
+    </div>
+    <table aria-live="polite">
+      <tr><td>Bedrag exclusief btw</td><td class="v" id="ex">–</td></tr>
+      <tr><td>Btw</td><td class="v" id="btw">–</td></tr>
+      <tr class="total"><td>Bedrag inclusief btw</td><td class="v" id="in">–</td></tr>
+    </table>
+    <p class="note">Bij btw verlegd reken je zelf geen btw; vermeld op je factuur "btw verlegd" en het btw-nummer van je klant. Welk tarief voor jouw dienst of product geldt, lees je op belastingdienst.nl.</p>
+  </div>
+
+  <div class="card">
+    <h2>Urencriterium-check</h2>
+    <label for="uren">Gemiddeld aantal uur per week aan je onderneming (ook acquisitie en administratie)</label>
+    <input id="uren" type="number" step="0.5" min="0" value="28">
+    <label for="weken">Aantal weken per jaar dat je werkt</label>
+    <input id="weken" type="number" step="1" min="0" max="52" value="46">
+    <div class="msg" id="uc">–</div>
+    <p class="note">Het urencriterium is 1.225 uur per kalenderjaar. Dit is een snelle schatting en geen belastingadvies. Of je aan alle voorwaarden voor de ondernemersaftrek voldoet, controleer je op belastingdienst.nl.</p>
+  </div>
+
+  <div class="cta">
+    <h2>Je hele zzp-administratie in één spreadsheet</h2>
+    <p><b>ZZP Administratie 2027</b>: facturen met btw en status, kosten met voorbelasting, btw per kwartaal, urenregistratie voor het urencriterium, kilometers en een jaaroverzicht. Excel en Google Spreadsheets, €12.</p>
+    <a href="https://employwise.gumroad.com/l/zzp-administratie-2027">Bekijk ZZP Administratie 2027 →</a>
+  </div>
+</main>
+<footer><a href="https://employwise-png.github.io/" style="color:inherit">← Alle planners en printables van Employwise</a><br>Gratis hulpmiddel. Alles wordt in je eigen browser berekend; er wordt niets opgeslagen of verstuurd.</footer>
+<script>
+const eur = n => isFinite(n) ? n.toLocaleString("nl-NL",{style:"currency",currency:"EUR"}) : "–";
+const val = name => document.querySelector(`input[name=${name}]:checked`).value;
+function btw(){
+  const b = parseFloat(document.getElementById("bedrag").value);
+  const t = parseFloat(val("tarief"));
+  if(!(b >= 0)){ ["ex","btw","in"].forEach(i=>document.getElementById(i).textContent="–"); return; }
+  let ex, inc;
+  if(val("soort") === "excl"){ ex = b; inc = Math.round(b*(1+t)*100)/100; }
+  else { inc = b; ex = Math.round(b/(1+t)*100)/100; }
+  document.getElementById("ex").textContent = eur(ex);
+  document.getElementById("btw").textContent = eur(Math.round((inc-ex)*100)/100);
+  document.getElementById("in").textContent = eur(inc);
+}
+function uren(){
+  const u = parseFloat(document.getElementById("uren").value), w = parseFloat(document.getElementById("weken").value);
+  const el = document.getElementById("uc");
+  if(!(u >= 0) || !(w >= 0)){ el.className="msg"; el.textContent="Vul uren en weken in."; return; }
+  const tot = Math.round(u*w);
+  const nodig = w > 0 ? (1225/w) : Infinity;
+  if(tot >= 1225){ el.className="msg ok"; el.textContent = `Op koers: ${tot.toLocaleString("nl-NL")} uur per jaar (minimaal 1.225).`; }
+  else { el.className="msg warn"; el.textContent = `Nog niet: ${tot.toLocaleString("nl-NL")} uur per jaar. Met ${w} werkweken heb je gemiddeld ${isFinite(nodig)? nodig.toLocaleString("nl-NL",{maximumFractionDigits:1}) : "–"} uur per week nodig.`; }
+}
+document.querySelectorAll("input").forEach(i => i.addEventListener("input", ()=>{btw(); uren();}));
+btw(); uren();
+</script>
+</body>
+</html>
