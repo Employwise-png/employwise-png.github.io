@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://employwise-png.github.io/sitemap.xml
